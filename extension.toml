@@ -17,6 +17,5 @@ path = "fanbars"
 
 [grammars.fass]
 repository = "https://github.com/afrankvt/zed-fantom"
-# TODO: set to the commit that adds fass/
-commit = "TODO"
+commit = "eb656bd0faecbabf8b37e862e7a6f4faac2f1ef9"
 path = "fass"
