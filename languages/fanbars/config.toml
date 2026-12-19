@@ -1,0 +1,6 @@
+name = "Fanbars"
+grammar = "fanbars"
+path_suffixes = ["fbs"]
+block_comment = ["{{!-- ", " --}}"]
+tab_size = 2
+hard_tabs = false

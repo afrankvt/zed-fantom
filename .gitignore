@@ -9,6 +9,8 @@ package-lock.json
 # Tree-sitter generated (parser.c and tree_sitter/ are committed — Zed needs them)
 src/grammar.json
 src/node-types.json
+fanbars/src/grammar.json
+fanbars/src/node-types.json
 
 # Zed clones grammars here at install time
 grammars/

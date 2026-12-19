@@ -7,6 +7,15 @@
       "path": ".",
       "file-types": ["fan"],
       "highlights": "languages/fantom/highlights.scm"
+    },
+    {
+      "name": "fanbars",
+      "camelcase": "Fanbars",
+      "scope": "text.html.fanbars",
+      "path": "fanbars",
+      "file-types": ["fbs"],
+      "highlights": "languages/fanbars/highlights.scm",
+      "injections": "languages/fanbars/injections.scm"
     }
   ],
   "metadata": {

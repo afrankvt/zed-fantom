@@ -1,0 +1,137 @@
+================================================================================
+Content and variables
+================================================================================
+<p>Hello {{user.name}}!</p>
+{{{body}}} {{price ?: "-"}}
+
+--------------------------------------------------------------------------------
+
+(template
+  (content)
+  (variable
+    path: (path
+      (identifier)
+      (member)))
+  (content)
+  (raw_variable
+    path: (path
+      (identifier)))
+  (content)
+  (variable
+    path: (path
+      (identifier))
+    fallback: (string))
+  (content))
+
+================================================================================
+Tags inside attributes
+================================================================================
+<a href="/p/{{proj.id}}" class="{{#if x is "on"}}on{{/if}}">
+
+--------------------------------------------------------------------------------
+
+(template
+  (content)
+  (variable
+    path: (path
+      (identifier)
+      (member)))
+  (content)
+  (if_tag
+    path: (path
+      (identifier))
+    value: (string))
+  (content)
+  (end_tag)
+  (content))
+
+================================================================================
+Blocks
+================================================================================
+{{#each v in items.list}}
+  {{#ifnot v.hidden}}{{v}}{{/ifnot}}
+  {{#if v.kind isnot 'x'}}y{{/if}}
+{{/each}}
+
+--------------------------------------------------------------------------------
+
+(template
+  (each_tag
+    iter: (identifier)
+    path: (path
+      (identifier)
+      (member)))
+  (content)
+  (ifnot_tag
+    path: (path
+      (identifier)
+      (member)))
+  (variable
+    path: (path
+      (identifier)))
+  (end_tag)
+  (content)
+  (if_tag
+    path: (path
+      (identifier)
+      (member))
+    value: (string))
+  (content)
+  (end_tag)
+  (content)
+  (end_tag)
+  (content))
+
+================================================================================
+Gen, partial, helper
+================================================================================
+{{#gen foo.bar}}{{#partial nav}}
+{{#helper dashd2::Fmt.date row.ts "short" x}}
+
+--------------------------------------------------------------------------------
+
+(template
+  (gen_tag
+    path: (path
+      (identifier)
+      (member)))
+  (partial_tag
+    name: (identifier))
+  (content)
+  (helper_tag
+    method: (qname
+      pod: (identifier)
+      type: (type_name)
+      name: (method_name))
+    (path
+      (identifier)
+      (member))
+    (string)
+    (path
+      (identifier)))
+  (content))
+
+================================================================================
+Comments
+================================================================================
+{{!-- simple --}}
+{{!-- outer {{!-- inner --}} <b>{{x}}</b> ---}}
+a { b } c
+
+--------------------------------------------------------------------------------
+
+(template
+  (comment)
+  (content)
+  (comment)
+  (content))
+
+================================================================================
+Unclosed comment runs to end of file
+================================================================================
+{{!-- not closed {{x}}
+
+--------------------------------------------------------------------------------
+
+(template
+  (comment))

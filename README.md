@@ -13,6 +13,12 @@ Syntax highlighting, bracket matching, auto-indentation, and symbol outline for 
 - Bracket matching and auto-indentation
 - Symbol outline for classes, methods, and fields
 
+### Fanbars
+
+- Syntax highlighting for [Fanbars](https://github.com/novant-io/fanbars) templates (`.fbs`)
+- HTML highlighting for content between tags, including tags inside attributes
+- Nested `{{!-- --}}` comments
+
 ## Install
 
 ### From Zed Extensions (once published)
@@ -36,7 +42,7 @@ Syntax highlighting, bracket matching, auto-indentation, and symbol outline for 
 
 3. Select the `zed-fantom` directory.
 
-4. Open any `.fan` file — syntax highlighting should be active.
+4. Open any `.fan` or `.fbs` file — syntax highlighting should be active.
 
 ## Build Task
 
@@ -96,6 +102,18 @@ npx tree-sitter test
 npx tree-sitter parse path/to/file.fan
 ```
 
+### Fanbars Grammar
+
+The Fanbars grammar lives in `fanbars/` and is pinned separately in
+`extension.toml` (`[grammars.fanbars]`, `path = "fanbars"`). Run the same
+commands from inside that directory:
+
+```
+cd fanbars
+../node_modules/.bin/tree-sitter generate
+../node_modules/.bin/tree-sitter test
+```
+
 ### Test Highlighting
 
 ```
@@ -118,5 +136,14 @@ zed-fantom/
 │   ├── brackets.scm            # Bracket matching
 │   ├── indents.scm             # Auto-indent rules
 │   └── outline.scm             # Symbol outline
+├── fanbars/
+│   ├── grammar.js              # Fanbars tree-sitter grammar
+│   ├── src/scanner.c           # External scanner (content, comments)
+│   └── test/corpus/            # Grammar test cases
+├── languages/fanbars/
+│   ├── config.toml             # Language config (.fbs files, comments)
+│   ├── highlights.scm          # Syntax highlighting queries
+│   ├── injections.scm          # HTML injection for raw content
+│   └── brackets.scm            # Bracket matching
 └── examples/                   # Sample .fan files
 ```

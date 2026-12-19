@@ -3,9 +3,15 @@ name = "Fantom"
 version = "0.0.1"
 schema_version = 1
 authors = ["Andy Frank"]
-description = "Fantom language support for Zed"
+description = "Fantom and Fanbars language support for Zed"
 repository = "https://github.com/afrankvt/zed-fantom"
 
 [grammars.fantom]
 repository = "https://github.com/afrankvt/zed-fantom"
 commit = "072522f489d01e2c60f74d80b5bc37ee87708aee"
+
+[grammars.fanbars]
+repository = "https://github.com/afrankvt/zed-fantom"
+# TODO: set to the commit that adds fanbars/
+commit = "TODO"
+path = "fanbars"
