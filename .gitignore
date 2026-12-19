@@ -11,6 +11,8 @@ src/grammar.json
 src/node-types.json
 fanbars/src/grammar.json
 fanbars/src/node-types.json
+fass/src/grammar.json
+fass/src/node-types.json
 
 # Zed clones grammars here at install time
 grammars/

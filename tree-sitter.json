@@ -16,6 +16,14 @@
       "file-types": ["fbs"],
       "highlights": "languages/fanbars/highlights.scm",
       "injections": "languages/fanbars/injections.scm"
+    },
+    {
+      "name": "fass",
+      "camelcase": "Fass",
+      "scope": "source.fass",
+      "path": "fass",
+      "file-types": ["fass"],
+      "highlights": "languages/fass/highlights.scm"
     }
   ],
   "metadata": {

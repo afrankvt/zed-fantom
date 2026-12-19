@@ -1,0 +1,209 @@
+================================================================================
+Using and assignments
+================================================================================
+@using _vars
+@using "other.fass"
+text_color := #333  // note
+font_family := "Inter", sans-serif
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (using
+    path: (using_path))
+  (using
+    path: (string))
+  (assignment
+    name: (variable_name)
+    (color))
+  (comment)
+  (assignment
+    name: (variable_name)
+    (string)
+    (plain_value)))
+
+================================================================================
+Selectors vs declarations
+================================================================================
+div.x > a:hover {
+  color: $text_color !important
+  margin:0; padding: 1px 2em
+}
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name)
+      (class_name)
+      (combinator)
+      (tag_name)
+      (pseudo))
+    (block
+      (declaration
+        property: (property_name)
+        (variable)
+        (important))
+      (declaration
+        property: (property_name)
+        (number))
+      (declaration
+        property: (property_name)
+        (number)
+        (number)))))
+
+================================================================================
+Multi-line selector list with comments
+================================================================================
+span.aux,  // TODO
+input[type=submit],
+#main::before {
+}
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name)
+      (class_name)
+      (comment)
+      (tag_name)
+      (attribute)
+      (id_name)
+      (pseudo))
+    (block)))
+
+================================================================================
+Nesting and one-line blocks
+================================================================================
+div {
+  &:not(:nth-child(1)) { width: calc(100% - ${gap}) }
+  & > p { color: red }
+}
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (rule_set
+        (selectors
+          (nesting)
+          (pseudo))
+        (block
+          (declaration
+            property: (property_name)
+            (function_call
+              name: (function_name)
+              (number)
+              (variable)))))
+      (rule_set
+        (selectors
+          (nesting)
+          (combinator)
+          (tag_name))
+        (block
+          (declaration
+            property: (property_name)
+            (plain_value)))))))
+
+================================================================================
+Multi-line values
+================================================================================
+@font-face {
+  src: url("a.woff2") format("woff2"),
+       url(/a.woff) format("woff");
+  background: url(/img/a.png) right 4px / auto 60px no-repeat
+}
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (at_rule
+    (at_keyword)
+    (block
+      (declaration
+        property: (property_name)
+        (url)
+        (function_call
+          name: (function_name)
+          (string))
+        (url)
+        (function_call
+          name: (function_name)
+          (string)))
+      (declaration
+        property: (property_name)
+        (url)
+        (plain_value)
+        (number)
+        (plain_value)
+        (number)
+        (plain_value)))))
+
+================================================================================
+At-rules
+================================================================================
+@media only screen and (max-width: $mobile) {
+  div { display: none }
+}
+@keyframes fade {
+  0% { opacity: 0 }
+  to { opacity: 1 }
+}
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (at_rule
+    (at_keyword)
+    (plain_value)
+    (plain_value)
+    (plain_value)
+    (parenthesized
+      (plain_value)
+      (variable))
+    (block
+      (rule_set
+        (selectors
+          (tag_name))
+        (block
+          (declaration
+            property: (property_name)
+            (plain_value))))))
+  (at_rule
+    (at_keyword)
+    (plain_value)
+    (block
+      (rule_set
+        (selectors
+          (keyframe_stop))
+        (block
+          (declaration
+            property: (property_name)
+            (number))))
+      (rule_set
+        (selectors
+          (tag_name))
+        (block
+          (declaration
+            property: (property_name)
+            (number)))))))
+
+================================================================================
+Block comments
+================================================================================
+/*
+ * header
+ */
+a { /* x */ color: red }
+--------------------------------------------------------------------------------
+
+(stylesheet
+  (comment)
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (comment)
+      (declaration
+        property: (property_name)
+        (plain_value)))))

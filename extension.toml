@@ -3,7 +3,7 @@ name = "Fantom"
 version = "0.0.1"
 schema_version = 1
 authors = ["Andy Frank"]
-description = "Fantom and Fanbars language support for Zed"
+description = "Fantom, Fass, and Fanbars language support for Zed"
 repository = "https://github.com/afrankvt/zed-fantom"
 
 [grammars.fantom]
@@ -14,3 +14,9 @@ commit = "072522f489d01e2c60f74d80b5bc37ee87708aee"
 repository = "https://github.com/afrankvt/zed-fantom"
 commit = "1f91e86323186e37a6b6c58a7bde58ad94707094"
 path = "fanbars"
+
+[grammars.fass]
+repository = "https://github.com/afrankvt/zed-fantom"
+# TODO: set to the commit that adds fass/
+commit = "TODO"
+path = "fass"
